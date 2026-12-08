@@ -125,100 +125,17 @@ include "../../includes/header.php";
 <div class="container-fluid mt-4">
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h3 class="mb-1"><i class="bi bi-journal-text text-primary"></i> Chart of Accounts</h3>
-        <div class="text-muted small">Manage account codes, control levels, categories, and active/passive status.</div>
+        <h3 class="mb-1"><i class="bi bi-journal-text text-primary"></i> Chart of Accounts — Account List</h3>
+        <div class="text-muted small">View all registered accounts, control levels, categories, and status.</div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="<?php echo $base_url; ?>admin/chartofaccount/chartofaccount.php" class="btn btn-sm btn-primary active"><i class="bi bi-list-ul"></i> Account List</a>
+        <a href="<?php echo $base_url; ?>admin/chartofaccount/add_account.php" class="btn btn-sm btn-success"><i class="bi bi-plus-circle"></i> New Account Registration</a>
+        <a href="<?php echo $base_url; ?>admin/chartofaccount/status_manager.php" class="btn btn-sm btn-warning text-dark fw-semibold"><i class="bi bi-toggle-on"></i> Active / Passive &amp; Edit</a>
     </div>
 </div>
 
 <?php if (isset($message)) echo $message; ?>
-
-<!-- ===================== ADD FORM ===================== -->
-<div class="card shadow mb-4">
-<div class="card-header bg-primary text-white">
-<h5 class="mb-0"><i class="bi bi-plus-circle"></i> Add New Account</h5>
-</div>
-<div class="card-body">
-
-<form method="POST">
-
-<div class="row g-2 mb-2">
-<div class="col-md-2">
-<label class="form-label small fw-bold mb-1">Account No</label>
-<input type="text" name="account_no"
-       class="form-control form-control-sm"
-       placeholder="e.g. 01-01-01-001" required>
-</div>
-
-<div class="col-md-3">
-<label class="form-label small fw-bold mb-1">Description</label>
-<input type="text" name="account_description"
-       class="form-control form-control-sm"
-       placeholder="Account Description" required>
-</div>
-
-<div class="col-md-2">
-<label class="form-label small fw-bold mb-1">Class</label>
-<select name="class" class="form-select form-select-sm" required>
-<option value="">Select Class</option>
-<option value="Assets">Assets</option>
-<option value="Expense">Expense</option>
-<option value="Liability">Liability</option>
-<option value="Revenue">Revenue</option>
-</select>
-</div>
-
-<div class="col-md-2">
-<label class="form-label small fw-bold mb-1">Status</label>
-<select name="status" class="form-select form-select-sm" required>
-<option value="">Select Status</option>
-<option value="Control">Control</option>
-<option value="Detail">Detail</option>
-</select>
-</div>
-
-<div class="col-md-3">
-<label class="form-label small fw-bold mb-1">Class Code</label>
-<input type="text" name="class_code"
-       class="form-control form-control-sm"
-       placeholder="Class Code" required>
-</div>
-</div>
-
-<div class="row g-2 align-items-end">
-<div class="col-md-2">
-<label class="form-label small fw-bold mb-1">Control Level</label>
-<select name="control_level" class="form-select form-select-sm" required>
-<option value="">Select Level</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-<option value="4">4</option>
-</select>
-</div>
-
-<div class="col-md-3">
-<label class="form-label small fw-bold mb-1">Account Status</label>
-<div class="btn-group btn-group-sm w-100" role="group">
-    <input type="radio" class="btn-check" name="acc_status" id="add_status_active" value="ACTIVE" checked>
-    <label class="btn btn-outline-success" for="add_status_active"><i class="bi bi-check-circle"></i> Active</label>
-
-    <input type="radio" class="btn-check" name="acc_status" id="add_status_passive" value="PASSIVE">
-    <label class="btn btn-outline-warning text-dark" for="add_status_passive"><i class="bi bi-pause-circle"></i> Passive</label>
-</div>
-</div>
-
-<div class="col-md-7">
-<button type="submit"
-    name="add_account"
-    class="btn btn-primary btn-sm w-100">
-    <i class="bi bi-plus-lg"></i> Add Account
-</button>
-</div>
-</div>
-
-</form>
-</div>
-</div>
 
 <!-- ===================== TABLE ===================== -->
 <div class="card shadow">
