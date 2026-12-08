@@ -11,11 +11,11 @@ if (isset($_GET['delete_id'])) {
     $id = intval($_GET['delete_id']);
     $auditRow = mysqli_fetch_assoc(mysqli_query($conn, "
         SELECT RECORD_ID, ACCOUNT_NO, BALANCE_DATE, DEBIT, CREDIT
-        FROM OPENING_BALANCE
+        FROM opening_balance
         WHERE RECORD_ID = $id
     "));
 
-    if ($auditRow && mysqli_query($conn, "DELETE FROM OPENING_BALANCE WHERE RECORD_ID = $id")) {
+    if ($auditRow && mysqli_query($conn, "DELETE FROM opening_balance WHERE RECORD_ID = $id")) {
         audit_log_delete(
             $conn,
             'opening_balance',
@@ -85,8 +85,8 @@ include "../../includes/header.php";
                            a.CLASS,
                            a.STATUS,
                            a.CONTROL_LEVEL
-                    FROM OPENING_BALANCE ob
-                    LEFT JOIN ALL_CHART_OF_ACCOUNTS a
+                    FROM opening_balance ob
+                    LEFT JOIN all_chart_of_accounts a
                         ON ob.ACCOUNT_NO = a.ACCOUNT_NO
                     ORDER BY ob.BALANCE_DATE DESC
                 ");

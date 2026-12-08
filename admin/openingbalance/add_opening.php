@@ -13,7 +13,7 @@ if (isset($_POST['add_opening'])) {
     $balance_date = mysqli_real_escape_string($conn, $_POST['balance_date']);
     $record_date  = date('Y-m-d H:i:s');
 
-    $insert = "INSERT INTO OPENING_BALANCE
+    $insert = "INSERT INTO opening_balance
               (ACCOUNT_NO, DEBIT, CREDIT, BALANCE_DATE, RECORD_DATE)
                VALUES
               ('$account_no', '$debit', '$credit', '$balance_date', '$record_date')";
