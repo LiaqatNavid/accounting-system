@@ -12,8 +12,8 @@ $id = intval($_GET['record_id']);
 
 $query = "
     SELECT ob.*, a.ACCOUNT_DESCRIPTION
-    FROM OPENING_BALANCE ob
-    LEFT JOIN ALL_CHART_OF_ACCOUNTS a 
+    FROM opening_balance ob
+    LEFT JOIN all_chart_of_accounts a 
         ON ob.ACCOUNT_NO = a.ACCOUNT_NO
     WHERE ob.RECORD_ID = $id
     LIMIT 1
@@ -40,7 +40,7 @@ if (isset($_POST['update_opening'])) {
     $balance_date = mysqli_real_escape_string($conn, $_POST['balance_date']);
 
     $update = "
-        UPDATE OPENING_BALANCE
+        UPDATE opening_balance
         SET DEBIT = '$debit',
             CREDIT = '$credit',
             BALANCE_DATE = '$balance_date'
@@ -74,7 +74,7 @@ include "../../includes/header.php";
                     <label class="form-label">Account</label>
                     <input type="text" 
                            class="form-control" 
-                           value="<?php echo htmlspecialchars($row['ACCOUNT_NO'] . ' - ' . $row['ACCOUNT_DESCRIPTION']); ?>" 
+                           value="<?php echo htmlspecialchars(($row['ACCOUNT_NO'] ?? '') . ' - ' . ($row['ACCOUNT_DESCRIPTION'] ?? '')); ?>" 
                            readonly>
                 </div>
 
