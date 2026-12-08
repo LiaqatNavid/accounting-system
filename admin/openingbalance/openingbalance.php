@@ -54,6 +54,50 @@ include "../../includes/header.php";
 
     <?php if (isset($message)) echo $message; ?>
 
+    <?php
+    $totRes = mysqli_query($conn, "SELECT COALESCE(SUM(DEBIT),0) AS total_debit, COALESCE(SUM(CREDIT),0) AS total_credit, COUNT(*) AS total_rows FROM opening_balance");
+    $totRow = $totRes ? mysqli_fetch_assoc($totRes) : ['total_debit' => 0, 'total_credit' => 0, 'total_rows' => 0];
+    $totalDebit  = floatval($totRow['total_debit'] ?? 0);
+    $totalCredit = floatval($totRow['total_credit'] ?? 0);
+    $netDiff     = $totalDebit - $totalCredit;
+    $totalRows   = intval($totRow['total_rows'] ?? 0);
+    ?>
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-start border-4 border-success h-100">
+                <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold">Debit Total</div>
+                        <div class="fs-4 fw-bold text-success"><?php echo number_format($totalDebit, 2); ?></div>
+                    </div>
+                    <i class="bi bi-arrow-down-left-circle text-success fs-2 opacity-75"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-start border-4 border-danger h-100">
+                <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold">Credit Total</div>
+                        <div class="fs-4 fw-bold text-danger"><?php echo number_format($totalCredit, 2); ?></div>
+                    </div>
+                    <i class="bi bi-arrow-up-right-circle text-danger fs-2 opacity-75"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-start border-4 border-primary h-100">
+                <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small fw-semibold">Difference (Dr - Cr) &bull; <?php echo number_format($totalRows); ?> Entries</div>
+                        <div class="fs-4 fw-bold text-primary"><?php echo number_format($netDiff, 2); ?></div>
+                    </div>
+                    <i class="bi bi-calculator text-primary fs-2 opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card shadow">
         <div class="card-header bg-primary text-white">
             <h6 class="mb-0">All Opening Balances</h6>
